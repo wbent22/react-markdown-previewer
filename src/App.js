@@ -1,23 +1,48 @@
+import React, { useState } from 'react';
+import { marked } from 'marked'
 import logo from './logo.svg';
 import './App.css';
+import userEvent from '@testing-library/user-event';
 
-function App() {
+marked.setOptions({
+  breaks: true,
+});
+
+const App = () => {
+  const [markdown, setMarkdown] = useState( `# Welcome to my Markdown Previewer!
+
+## This is a subheader
+
+You can include [links](https://www.example.com), and here's some inline code: \`<div></div>\`.
+
+\`\`\`js
+// This is a code block:
+function greet(name) {
+  return \`Hello, \${name}!\`;
+}
+\`\`\`
+
+- This is a list item
+- Here's another one
+
+> This is a blockquote — great for inspirational text!
+
+**This text is bold**, and below is an image:
+
+![Markdown Logo](https://upload.wikimedia.org/wikipedia/commons/4/48/Markdown-mark.svg)
+`)
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <main>
+        <section>
+          <textarea id="editor" value={markdown} onChange={(e) => setMarkdown(e.target.value)}>
+
+          </textarea>
+        </section>
+        <article id="preview" dangerouslySetInnerHTML={{ __html: marked(markdown) }}>
+          
+        </article>
+      </main>
     </div>
   );
 }

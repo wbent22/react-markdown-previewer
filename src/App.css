@@ -36,3 +36,18 @@
     transform: rotate(360deg);
   }
 }
+
+#editor{
+  background-color: aliceblue;
+  width: 60%;
+  height: 200px;
+  border: 5px solid red;
+  margin: auto;
+}
+
+#preview{
+  width: 75%;
+  border: 10px solid black;
+  margin: auto;
+  margin-top: 25px
+}
